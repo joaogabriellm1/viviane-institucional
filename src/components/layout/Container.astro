@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Tag = "div" | "section" | "article";
+type Props = HTMLAttributes<"div"> & { as?: Tag };
+
+const { as: Tag = "div", class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={["site-container", className]} {...rest}>
+  <slot />
+</Tag>

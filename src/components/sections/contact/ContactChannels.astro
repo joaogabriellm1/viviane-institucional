@@ -1,0 +1,90 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import WhatsAppIcon from "@/components/WhatsAppIcon.astro";
+import { content, whatsappUrl, socialLinks, socialUrl } from "@/utils/site";
+---
+
+<Section tone="dark">
+  <Container class="contact-grid">
+    <div>
+      <h3>WhatsApp</h3>
+      {content.contact.phones.map((phone) => (
+        <a class="whatsapp-link" href={whatsappUrl(phone)} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${phone} (abre em uma nova aba)`}>
+          <WhatsAppIcon size={24} />{phone}
+        </a>
+      ))}
+      <p>Canal online disponível 24 horas, todos os dias</p>
+    </div>
+    <div>
+      <h3>Redes sociais</h3>
+      {socialLinks.map((social, i) => (
+        <a class="social" href={socialUrl(i)} target="_blank" rel="noreferrer">
+          <img src={`/brand/${social.icon}.svg`} alt="" />
+          {content.contact.socials[i]}
+        </a>
+      ))}
+    </div>
+    <div>
+      <h3>E-mail</h3>
+      <a class="email-link" href={"mailto:" + content.contact.email}>{content.contact.email}</a>
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) max-content;
+    gap: clamp(24px, 3vw, 50px);
+    padding-inline: clamp(0px, 2vw, 38px);
+  }
+  h3 {
+    color: var(--gold);
+    margin-bottom: 30px;
+  }
+  .contact-grid a {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .contact-grid a:hover {
+    text-decoration: underline;
+  }
+  .contact-grid .email-link {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-size: clamp(18px, 1.65vw, 24px);
+  }
+  .contact-grid .whatsapp-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .social {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8em;
+    margin-bottom: 8px;
+  }
+  .social img {
+    width: 22px;
+    height: 22px;
+  }
+  @media (min-width: 701px) and (max-width: 1050px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1fr;
+      padding-inline: 0;
+    }
+  }
+  @media (max-width: 700px) {
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      padding-inline: 0;
+    }
+    .social { font-size: 18px; }
+    .contact-grid .email-link { font-size: clamp(14px, 4.1vw, 18px); }
+  }
+</style>

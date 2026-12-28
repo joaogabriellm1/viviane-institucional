@@ -1,0 +1,196 @@
+/* A página Sobre usa detalhes dourados e movimentos próprios. */
+.about-page .hero.about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(246 242 235 / 82%), rgb(246 242 235 / 45%) 35%, transparent 62%);
+}
+.about-page .hero.about::after {
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #b18b55 30%, #e4c99d 65%, transparent);
+}
+.about-hero-arc {
+  position: absolute;
+  right: -13%;
+  bottom: -39%;
+  width: min(38vw, 650px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(153 112 55 / 30%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.about-hero-arc::before,
+.about-hero-arc::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.about-hero-arc::before {
+  inset: 12%;
+  border: 1px solid rgb(153 112 55 / 23%);
+}
+.about-hero-arc::after {
+  inset: -1px;
+  background: conic-gradient(transparent 0 70%, #b18b55 80%, transparent 90%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+}
+
+.about-page .trajectory-layout .stack h2::after,
+.about-page .education-heading h2::after,
+.about-page .section.dark .site-container > h2::after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #a47d45, #e6cca1);
+  transform-origin: left;
+}
+.about-page .section.dark .site-container > h2::after {
+  margin-inline: auto;
+  transform-origin: center;
+}
+
+.about-page .trajectory-photo::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgb(226 200 159 / 70%);
+  border-radius: 40px;
+  pointer-events: none;
+}
+.about-page .trajectory-photo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -25%;
+  left: 0;
+  width: 35%;
+  height: 150%;
+  background: linear-gradient(90deg, transparent, rgb(255 244 218 / 28%), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.about-page .education-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 12% 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #c9a46e, transparent);
+  opacity: 0;
+  transform: scaleX(.3);
+  pointer-events: none;
+}
+.about-page .education-card:focus-within::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.about-page .principles article {
+  position: relative;
+  isolation: isolate;
+}
+.about-page .principles article::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 100% 0%, rgb(186 143 78 / 28%), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-hero-arc::after { animation: about-orbit 26s linear infinite; }
+  @keyframes about-orbit { to { rotate: 360deg; } }
+
+  @supports (background-clip: text) {
+    .about-page .hero.about h1 {
+      background: linear-gradient(105deg, #0a0a0a 10%, #72542e 48%, #0a0a0a 75%);
+      background-size: 220% 100%;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: about-title-light 12s ease-in-out infinite alternate;
+    }
+    @keyframes about-title-light {
+      from { background-position: 0% 50%; }
+      to { background-position: 100% 50%; }
+    }
+  }
+
+  .about-page .trajectory-photo[data-motion="visible"] {
+    animation: about-photo-in 950ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes about-photo-in {
+    from { clip-path: inset(0 100% 0 0 round var(--photo-radius, 50px)); }
+    to { clip-path: inset(0 0 0 0 round var(--photo-radius, 50px)); }
+  }
+  .about-page .trajectory-photo img {
+    transition: scale 850ms cubic-bezier(.2,.7,.2,1);
+  }
+  .about-page .trajectory-photo::before {
+    transition: transform 950ms cubic-bezier(.2,.7,.2,1);
+  }
+  .about-page .education-card,
+  .about-page .principles article {
+    transition: transform 350ms cubic-bezier(.2,.7,.2,1), box-shadow 350ms ease,
+      opacity 650ms ease, translate 750ms cubic-bezier(.18,.75,.2,1), scale 750ms cubic-bezier(.18,.75,.2,1);
+  }
+  .about-page .education-card::after,
+  .about-page .principles article::before {
+    transition: opacity 350ms ease, transform 350ms ease;
+  }
+  .about-page .principles article img {
+    transition: transform 400ms cubic-bezier(.2,.7,.2,1);
+  }
+  .about-page .stack[data-motion="visible"] h2::after,
+  .about-page .education-heading[data-motion="visible"] h2::after,
+  .about-page .section.dark .site-container > h2[data-motion="visible"]::after {
+    animation: about-line-in 850ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes about-line-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (min-width: 851px) {
+    .about-page .statue { animation: about-statue-float 7s ease-in-out infinite; }
+    @keyframes about-statue-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .about-page .trajectory-photo:hover img { scale: 1.035; }
+    .about-page .trajectory-photo:hover::before { transform: translateX(380%) skewX(-20deg); }
+    .about-page .education-card:hover,
+    .about-page .education-card:focus-within,
+    .about-page .principles article:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgb(0 0 0 / 18%);
+    }
+    .about-page .education-card:hover::after,
+    .about-page .principles article:hover::before {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    .about-page .principles article:hover img { transform: rotate(-8deg) scale(1.08); }
+  }
+}
+
+@media (max-width: 700px) {
+  .about-page .hero.about::before {
+    background: linear-gradient(180deg, rgb(246 242 235 / 72%), transparent 46%);
+  }
+  .about-hero-arc { display: none; }
+  .about-page .trajectory-photo { --photo-radius: 30px; }
+  .about-page .trajectory-photo::after { inset: 7px; border-radius: 23px; }
+}
+
+@media (forced-colors: active) {
+  .about-page .hero.about h1 { -webkit-text-fill-color: CanvasText; background: none; }
+  .about-hero-arc, .about-page .trajectory-photo::before { display: none; }
+}

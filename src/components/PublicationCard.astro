@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import { IMAGE_QUALITY, responsiveWidths } from "@/utils/images";
+import Photo from "@/components/Photo.astro";
+import type { Post } from "@/utils/posts";
+interface Props { post: Post; featured?: boolean; compact?: boolean; showCategory?: boolean; }
+const { post, featured = false, compact = false, showCategory = true } = Astro.props;
+const { title, description, pubDate, category } = post.data;
+const date = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" }).format(pubDate);
+const cover = post.data.coverImage;
+---
+<a class:list={["publication", { featured, compact }]} href={`/blog/${post.id}/`}>
+ <div class="cover">
+  {cover ? <Image src={cover} alt="" widths={responsiveWidths(cover)} quality={IMAGE_QUALITY} sizes={featured ? "(max-width: 700px) 100vw, 38vw" : compact ? "(max-width: 700px) 70vw, 25vw" : "(max-width: 700px) 100vw, 25vw"} /> : <Photo name="publicacao" />}
+ </div>
+ <div class="publication-text">
+  <div class="meta">
+    {showCategory && <span class="category">{category}</span>}
+    {!featured && (showCategory || compact) && <span class="mobile-category">{category === "Notícia" ? "Notícias" : "Artigos"}</span>}
+    <time datetime={pubDate.toISOString()}>{date}<span class="date-period">.</span></time>
+  </div>
+  <h3>{featured ? title : title.replace(/ à escravidão após mais de 30 anos em fazenda\.?$/, ".")}</h3>
+  {featured && <p>{description}</p>}
+  <span class="read-more">Ver mais</span>
+ </div>
+</a>
+<style>
+ .publication { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+ .cover { flex-shrink: 0; aspect-ratio: 1.13; overflow: hidden; border-radius: 50px; }
+ .cover :global(img) { width: 100%; height: 100%; object-fit: cover; transition: filter 250ms ease; }
+ @media (hover: hover) and (pointer: fine) {
+  .publication:hover .cover :global(img) { filter: blur(4px); }
+ }
+ .publication-text { display: flex; flex: 1; flex-direction: column; padding: 20px 18px 0; }
+ .meta { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; text-transform: uppercase; font-size: 16px; margin-bottom: 22px; }
+ .mobile-category,.date-period { display: none; }
+ h3 { font-size: 36px; margin-bottom: 24px; }
+ .featured .cover { aspect-ratio: 1; }
+ .featured .publication-text { padding: 30px 35px; }
+ .featured .meta { margin-bottom: 45px; }
+ .featured h3 { margin-bottom: 0; }
+ .featured p { margin-top: 20px; margin-bottom: 24px; }
+ .read-more { display: inline-flex; align-self: flex-start; align-items: center; justify-content: center; min-height: 44px; padding: 8px 22px; border: 1px solid transparent; border-radius: 40px; background: var(--gold); color: var(--black); font-size: 16px; font-weight: 500; margin-top: auto; transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, box-shadow 220ms ease; }
+ .publication:focus-visible .read-more { background: var(--black); color: var(--gold); border-color: var(--gold); }
+ @media (hover: hover) and (pointer: fine) {
+  .read-more:hover { background: var(--black); color: var(--gold); border-color: var(--gold); box-shadow: 0 4px 14px rgb(0 0 0 / 18%); }
+ }
+ @media(max-width:1100px) {
+  .cover { border-radius: 28px; }
+  .meta { font-size: 12px; }
+  h3 { font-size: 26px; }
+  .featured .publication-text { padding: 20px 12px; }
+ }
+ @media(max-width:700px) {
+  .publication-text,.featured .publication-text { padding: 16px 0 0; }
+  .publication-text { display: flex; flex-direction: column; }
+  h3 { font-size: 24px; line-height: 1.15; }
+  .meta,.featured .meta { font-size: 16px; margin: 0; }
+  .date-period { display: inline; }
+  .publication:not(.featured) .meta { display: contents; }
+  .publication:not(.featured) .category { display: none; }
+  .publication:not(.featured) .mobile-category { display: block; order: 0; font-size: 16px; text-transform: uppercase; }
+  .publication:not(.featured) h3 { order: 1; margin-top: 14px; margin-bottom: 0; }
+  .publication:not(.featured) time { order: 2; margin-top: 22px; margin-bottom: 24px; font-size: 16px; text-transform: uppercase; }
+  .publication:not(.featured) .read-more { order: 3; }
+  .compact { width: min(100%, 270px); margin-inline: auto; }
+  .featured .meta { margin-top: 12px; margin-bottom: 30px; }
+  .featured p { margin-top: 28px; }
+  .read-more { align-self: flex-start; }
+ }
+</style>

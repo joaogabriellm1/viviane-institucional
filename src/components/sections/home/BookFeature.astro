@@ -1,0 +1,132 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import Dialog from "@/components/overlay/Dialog.astro";
+import Photo from "@/components/Photo.astro";
+import launchCover from "@/assets/images/viviane/lancamento.webp";
+import { highlight } from "@/utils/site";
+import type { siteContent } from "@/utils/site";
+interface Props {
+  data: typeof siteContent.home.book;
+}
+const { data } = Astro.props;
+---
+
+<Section tone="cream">
+  <Container class="split book">
+    <button
+      class="book-cover"
+      type="button"
+      data-book-play
+      aria-label="Reproduzir vídeo do lançamento Empreendendo Sucesso 4"
+    >
+      <Photo name="lancamento" alt="Lançamento de Empreendendo Sucesso 4" />
+      <span aria-hidden="true">▶</span>
+    </button>
+    <div class="stack">
+      <h2>
+        {highlight(data.titulo, "Viviane Parreira").map((part, i) =>
+          i === 1 ? <span class="gold">{part}</span> : part,
+        )}
+      </h2>
+      <p>{data.descricao}</p>
+      <button class="button button-secondary" data-dialog-open="book-dialog">
+        {data.botao}
+      </button>
+    </div>
+  </Container>
+  <Dialog
+    id="book-dialog"
+    label="Lançamento literário"
+    class="book-dialog"
+    closeFirst
+  >
+    <h2>Empreendendo Sucesso 4</h2>
+    <video class="book-video" controls playsinline preload="none" poster={launchCover.src} aria-label="Vídeo do lançamento Empreendendo Sucesso 4">
+      <source src="/videos/empreendendo-sucesso-4.mp4" type="video/mp4" />
+      Seu navegador não suporta a reprodução deste vídeo.
+    </video>
+    <p>{data.descricao}</p>
+  </Dialog>
+</Section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#book-dialog");
+  const video = dialog?.querySelector<HTMLVideoElement>("video");
+  document.querySelector("[data-book-play]")?.addEventListener("click", () => {
+    if (!dialog || !video) return;
+    dialog.showModal();
+    void video.play().catch(() => { /* Os controles permitem iniciar a reprodução manualmente. */ });
+  });
+  dialog?.addEventListener("close", () => {
+    if (!video) return;
+    video.pause();
+    if (video.readyState > 0) video.currentTime = 0;
+  });
+</script>
+<style>
+  .book {
+    padding-inline: 60px;
+  }
+  .book-cover {
+    position: relative;
+    width: 100%;
+    max-width: 585px;
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+  .book-cover :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .book-cover span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 130px;
+    height: 130px;
+    background: #000d;
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 52px;
+  }
+  :global(.book-dialog) {
+    margin: auto;
+    width: min(600px, 90vw);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 25px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--paper);
+    color: var(--black);
+  }
+  :global(.book-dialog::backdrop) {
+    background: #000a;
+  }
+  .book-video {
+    display: block;
+    width: min(100%, 45vh);
+    max-height: 60vh;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background: var(--black);
+    border-radius: 14px;
+    margin: 16px auto;
+  }
+  @media (max-width: 700px) {
+    .book {
+      padding-inline: 0;
+    }
+    .book-cover span {
+      width: 68px;
+      height: 68px;
+      font-size: 28px;
+    }
+  }
+</style>

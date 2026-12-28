@@ -1,0 +1,154 @@
+{
+  "home": {
+    "hero": {
+      "titulo": "Direito do Trabalho \ne mediação empresarial.",
+      "descricao": "Atuação em Direito do Trabalho e Business Law, com foco em prevenção de conflitos, negociação, conciliação e mediação empresarial e soluções jurídicas adequadas a cada demanda.",
+      "botao": "Entre em contato",
+      "descricaoMobile": "Atuação estratégica em Direito do Trabalho e Business Law, com foco em resultados, prevenção de conflitos e soluções jurídicas adequadas a cada demanda."
+    },
+    "intro": {
+      "titulo": "Fundamentada na integridade, movida pela justiça.",
+      "subtitulo": "Uma trajetória dedicada ao estudo e à prática do Direito.",
+      "descricao": "Com sólida experiência na advocacia trabalhista, Viviane Parreira alia a prática profissional ao constante aprofundamento acadêmico. \n\nSeu trabalho é pautado pela análise criteriosa das demandas, pelo conhecimento jurídico e pela definição de estratégias adequadas à resolução de conflitos.",
+      "botao": "Conheça sua trajetória"
+    },
+    "book": {
+      "titulo": "Viviane Parreira integra a obra Empreendendo Sucesso 4.",
+      "descricao": "Como coautora da quarta edição de Empreendendo Sucesso, Viviane Parreira participa de uma publicação coletiva que reúne trajetórias, experiências e reflexões sobre os desafios do empreendedorismo.",
+      "botao": "Conheça o lançamento"
+    },
+    "services": {
+      "titulo": "Direito do Trabalho, negociação e mediação empresarial.",
+      "botao": "Conheça todas as áreas de atuação",
+      "servico1": "Contencioso Trabalhista",
+      "descricao1": "Acompanhamento de ações trabalhistas, do ajuizamento à execução, incluindo a atuação perante os tribunais.",
+      "servico2": "Mediação e Conciliação Empresarial",
+      "descricao2": "Atuação em mediações e conciliações para a resolução consensual de conflitos empresariais e trabalhistas.",
+      "servico3": "Acidentes e Doenças Ocupacionais",
+      "descricao3": "Assistência jurídica em demandas relacionadas a acidentes de trabalho e doenças ocupacionais.",
+      "servico4": "Assessoria Jurídica",
+      "descricao4": "Assessoria jurídica na condução de negociações empresariais e trabalhistas e na formalização de acordos extrajudiciais."
+    },
+    "features": {
+      "titulo": "Experiência jurídica e inovação na prática da advocacia.",
+      "item1": "Aprimoramento contínuo",
+      "descricao1": "Aprofundamento acadêmico e atualização jurídica para acompanhar as transformações do \nDireito.",
+      "item2": "Tecnologia aplicada à advocacia",
+      "descricao2": "Utilização de ferramentas digitais para aprimorar a análise jurídica e conferir maior eficiência aos procedimentos.",
+      "item3": "Transparência no acompanhamento",
+      "descricao3": "Comunicação sobre o andamento das demandas, com compartilhamento de documentos e informações relevantes ao cliente.",
+      "item4": "Atendimento online 24h",
+      "descricao4": "Canal digital disponível 24 horas por dia, todos os dias da semana, para o recebimento de contatos e solicitações."
+    },
+    "education": {
+      "titulo": "Uma perspectiva jurídica além das fronteiras.",
+      "descricao": "A trajetória acadêmica de Viviane Parreira inclui estudos realizados na França, com experiências ligadas à Universidade de Paris e ao aprofundamento de conhecimentos em Direito Comparado e Direito do Trabalho.",
+      "botao": "Conheça sua formação acadêmica"
+    },
+    "cta": {
+      "titulo": "Questões jurídicas exigem atenção desde o primeiro passo.",
+      "descricao": "Entre em contato para obter informações sobre o atendimento e apresentar sua demanda à Viviane Parreira.",
+      "botao": "Entre em contato"
+    }
+  },
+  "about": {
+    "hero": {
+      "titulo": "O conhecimento como parte essencial de uma trajetória na advocacia.",
+      "descricao": "Viviane Parreira construiu sua trajetória profissional no Direito do Trabalho, reunindo experiência na condução de demandas judiciais, negociações e resolução de conflitos.\n\nSua dedicação à prática jurídica é acompanhada pelo interesse permanente no estudo do Direito, na ampliação de perspectivas e no aprimoramento de sua atuação profissional."
+    },
+    "trajectory": {
+      "titulo": "Experiência construída na prática do Direito.",
+      "descricao": "Ao longo de sua caminhada, Viviane Parreira desenvolveu uma atuação voltada ao contencioso trabalhista, acompanhando processos em diferentes instâncias e fases processuais, desde a análise inicial das demandas até sua execução.\n\nSua experiência também abrange a condução de negociações, mediações e conciliações, tanto no âmbito judicial quanto extrajudicial, além da atuação em questões relacionadas a acidentes de trabalho, doenças ocupacionais e danos morais.\n\nA análise das particularidades de cada situação orienta a definição de estratégias jurídicas, considerando os aspectos técnicos e as possibilidades de encaminhamento de cada demanda."
+    },
+    "education": {
+      "titulo": "Estudos no Brasil e no exterior.",
+      "descricao": "Viviane Parreira ampliou sua formação jurídica por meio de experiências acadêmicas e atividades de aperfeiçoamento profissional, com estudos relacionados às relações de trabalho, ao Direito Comparado e à resolução de conflitos.",
+      "numero1": "01.",
+      "titulo1": "Graduação em Direito",
+      "descricao1": "Base de sua formação jurídica e do desenvolvimento de sua trajetória profissional na advocacia.",
+      "botao1": "Ver detalhes",
+      "numero4": "04.",
+      "titulo4": "Aperfeiçoamento profissional",
+      "descricao4": "Participação no curso SST no eSocial com Ergonomia Aplicada, realizado em Uberlândia, em abril de 2019, com carga horária de 16 horas.",
+      "botao4": "Ver detalhes",
+      "numero2": "02.",
+      "titulo2": "Estudos na França",
+      "descricao2": "Experiência acadêmica ligada à Universidade de Paris, com estudos relacionados ao Direito Comparado e ao Direito do Trabalho.",
+      "botao2": "Ver detalhes",
+      "numero3": "03.",
+      "titulo3": "Universidade  de Talca - Chile",
+      "descricao3": "Participação no curso de Solução Alternativa de Conflitos, realizado em Santiago, em março de 2019, com carga horária de 21 horas.",
+      "botao3": "Ver detalhes"
+    },
+    "principles": {
+      "titulo": "Os princípios que orientam nossa atuação.",
+      "item1": "Missão",
+      "descricao1": "Exercer a advocacia com responsabilidade, rigor técnico e atenção às particularidades de cada demanda, oferecendo orientação jurídica clara e acompanhamento em todas as etapas do trabalho.",
+      "item2": "Visão",
+      "descricao2": "Consolidar uma atuação jurídica que acompanhe as transformações do Direito, integrando conhecimento, recursos tecnológicos e práticas contemporâneas na condução de conflitos trabalhistas.",
+      "item3": "Valores",
+      "descricao3": "Ética profissional, responsabilidade, discrição, transparência na comunicação, respeito às pessoas e compromisso com o estudo contínuo."
+    },
+    "cta": {
+      "titulo": "Seu caso jurídico pode ser apresentado a qualquer hora.",
+      "descricao": "Nosso canal online está disponível 24 horas por dia, todos os dias da semana, para receber seu contato e informações sobre sua situação.",
+      "botao": "Entre em contato"
+    }
+  },
+  "services": [
+    {
+      "title": "Contencioso Trabalhista",
+      "description": "Acompanhamento de ações trabalhistas em todas as fases processuais, desde o ajuizamento até a execução. A atuação compreende a elaboração de peças jurídicas, o acompanhamento de audiências, a apresentação de recursos e a defesa dos interesses envolvidos perante a Justiça do Trabalho.\n\nInclui a atuação em instâncias superiores, com sustentação oral quando cabível, observadas as particularidades e exigências de cada processo.",
+      "image": "contencioso"
+    },
+    {
+      "title": "Mediação e Conciliação Empresarial",
+      "description": "Procedimentos de mediação e conciliação voltados à resolução consensual de controvérsias, inclusive no contexto empresarial e das relações de trabalho.\n\nO acompanhamento contempla a análise das questões envolvidas, a participação nas tratativas e a construção de acordos juridicamente adequados, tanto antes quanto durante o processo judicial.",
+      "image": "mediacao"
+    },
+    {
+      "title": "Acidentes de Trabalho e Doenças Ocupacionais",
+      "description": "Atuação em demandas relacionadas a acidentes ocorridos no exercício profissional, doenças associadas às condições de trabalho e suas repercussões jurídicas.\n\nA assistência abrange a análise das circunstâncias de cada caso, das responsabilidades envolvidas e de eventuais pedidos de reparação por danos materiais e morais, conforme a legislação aplicável.",
+      "image": "acidentes"
+    },
+    {
+      "title": "Assessoria Jurídica",
+      "description": "Assessoria jurídica na condução de negociações realizadas fora do ambiente judicial, com avaliação dos direitos, obrigações e riscos envolvidos.\n\nO trabalho compreende o acompanhamento das tratativas, a análise das condições propostas e a elaboração ou revisão de instrumentos de acordo, considerando a segurança jurídica das decisões.",
+      "image": "assessoria"
+    }
+  ],
+  "pages": {
+    "services": {
+      "titulo": "Direito do Trabalho, negociação e mediação empresarial.",
+      "descricao": "Viviane Parreira atua na condução de processos trabalhistas e na resolução de conflitos por vias judiciais e extrajudiciais, considerando as particularidades de cada situação e os instrumentos jurídicos disponíveis."
+    },
+    "blog": {
+      "titulo": "Blog",
+      "descricao": "Acompanhe artigos, notícias e atualizações sobre o Direito do Trabalho e os principais acontecimentos do cenário jurídico."
+    },
+    "contact": {
+      "titulo": "Entre em contato",
+      "descricao": "Entre em contato com Viviane Parreira para obter informações sobre o atendimento jurídico."
+    },
+    "careers": {
+      "titulo": "Faça parte \nda nossa equipe.",
+      "descricao": "Tem interesse em integrar a equipe de\nViviane Parreira? \n\nEnvie seu currículo para avaliação e consideração em futuras oportunidades profissionais."
+    }
+  },
+  "contact": {
+    "phones": [
+      "(34) 99288-0007",
+      "(34) 9 9908-0287",
+      "(34) 9 9309-0008",
+      "(34) 9 9208-0297"
+    ],
+    "email": "vivianeparreira2@gmail.com",
+    "address": "Av. Cesário Alvim, 3245 — Bairro Brasil, Uberlândia/MG — CEP 38400-696",
+    "socials": [
+      "@vivianeparreiraa",
+      "@vivianeparreira",
+      "@viviane.m.parreira",
+      "@vivianeparreira"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"section"> & { tone?: "light" | "cream" | "dark" };
+const { tone = "light", class: className, ...rest } = Astro.props;
+---
+
+<section
+  class:list={["section", tone !== "light" && tone, className]}
+  {...rest}
+>
+  <slot />
+</section>

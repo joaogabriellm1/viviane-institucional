@@ -1,0 +1,49 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import PublicationCard from "@/components/PublicationCard.astro";
+import type { Post } from "@/utils/posts";
+
+interface Props {
+  title: string;
+  posts: Post[];
+  featured?: boolean;
+}
+const { title, posts, featured = false } = Astro.props;
+---
+
+<Section tone={featured ? "light" : "cream"}>
+  <Container>
+    <h2 class="center">{title}</h2>
+    <div class:list={["publication-grid", { featured }]}>
+      {posts.map((post) => (
+        <PublicationCard {post} {featured} compact={!featured} />
+      ))}
+    </div>
+  </Container>
+</Section>
+
+<style>
+  h2 {
+    margin-bottom: 60px;
+  }
+  .publication-grid {
+    display: grid;
+    gap: clamp(25px, 5.6vw, 108px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 45px;
+  }
+  .publication-grid.featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 700px) {
+    .publication-grid,
+    .publication-grid.featured {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+    h2 {
+      margin-bottom: 35px;
+    }
+  }
+</style>

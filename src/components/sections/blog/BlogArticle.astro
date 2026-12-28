@@ -1,0 +1,323 @@
+---
+import Section from "@/components/layout/Section.astro";
+import Container from "@/components/layout/Container.astro";
+import { Image } from "astro:assets";
+import { IMAGE_QUALITY, responsiveWidths } from "@/utils/images";
+import { render } from "astro:content";
+import PublicationCard from "@/components/PublicationCard.astro";
+import Photo from "@/components/Photo.astro";
+import articleCover from "@/assets/images/viviane/artigo-capa.webp";
+import { getPublishedPosts, type Post } from "@/utils/posts";
+import { displayCards } from "@/utils/publications";
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const others = (await getPublishedPosts()).filter((p) => p.id !== post.id);
+const related = displayCards(others, 3);
+const date = new Intl.DateTimeFormat("pt-BR", {
+  day: "2-digit",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(post.data.pubDate);
+const share = encodeURIComponent(Astro.url.href);
+---
+
+<Container as="article" class="article">
+  <div class="article-cover">
+    {post.id === "trt-mg-reconhece-trabalho-em-condicoes-analogas" ? (
+      <Image
+        src={articleCover}
+        alt=""
+        widths={responsiveWidths(articleCover)}
+        quality={IMAGE_QUALITY}
+        sizes="(max-width: 700px) 175vw, 132vw"
+        class="reference-cover"
+      />
+    ) : post.data.coverImage ? (
+      <Image
+        src={post.data.coverImage}
+        alt=""
+        widths={responsiveWidths(post.data.coverImage)}
+        quality={IMAGE_QUALITY}
+        sizes="75vw"
+      />
+    ) : (
+      <Photo name="publicacao-destaque" eager />
+    )}
+  </div>
+  <div class="article-grid">
+    <h1>{post.data.title}</h1>
+    <div class="meta">
+      <span>{post.data.category}</span>
+      <time datetime={post.data.pubDate.toISOString()}>{date}.</time>
+    </div>
+    <aside>
+      <h3>Compartilhar</h3>
+      <div>
+        <button type="button" data-copy aria-label="Copiar link para Instagram">
+          <img src="/brand/instagram.svg" alt="" />
+        </button>
+        <a
+          href={"https://www.linkedin.com/sharing/share-offsite/?url=" + share}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Compartilhar no LinkedIn"
+        >
+          <img src="/brand/linkedin.svg" alt="" />
+        </a>
+        <a
+          href={"https://www.facebook.com/sharer/sharer.php?u=" + share}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Compartilhar no Facebook"
+        >
+          <img src="/brand/facebook.svg" alt="" />
+        </a>
+      </div>
+      <p role="status" data-copy-status></p>
+      <div class="article-reading" data-article-reading role="progressbar" aria-label="Progresso da leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+        <div class="reading-label" aria-hidden="true"><span>Leitura</span><span data-reading-value>0%</span></div>
+        <div class="reading-track" aria-hidden="true"><span></span></div>
+      </div>
+    </aside>
+    <div class="prose">
+      <Content />
+    </div>
+    <a class="button button-primary back" href="/blog/">
+      Voltar para o Blog
+    </a>
+  </div>
+</Container>
+{related.length > 0 && (
+  <Section tone="cream">
+    <Container>
+      <h2 class="center related-heading">Publicações relacionadas</h2>
+      <div class="related">
+        {related.map((p) => (
+          <PublicationCard post={p} compact showCategory={false} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+)}
+<script>
+  document.querySelector("[data-copy]")?.addEventListener("click", async () => {
+    const status = document.querySelector("[data-copy-status]");
+    try {
+      await navigator.clipboard.writeText(location.href);
+      if (status) status.textContent = "Link copiado.";
+    } catch {
+      if (status) status.textContent = "Não foi possível copiar o link.";
+    }
+  });
+
+  const prose = document.querySelector<HTMLElement>(".article-page .prose");
+  const reading = document.querySelector<HTMLElement>("[data-article-reading]");
+  const value = reading?.querySelector<HTMLElement>("[data-reading-value]");
+  const header = document.querySelector<HTMLElement>(".site-header");
+  if (prose && reading && value) {
+    reading.hidden = false;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = prose.getBoundingClientRect();
+      const offset = header?.offsetHeight ?? 0;
+      const distance = rect.height - (window.innerHeight - offset);
+      const progress = distance > 0 ? (offset - rect.top) / distance : Number(rect.bottom <= window.innerHeight);
+      const ratio = Math.max(0, Math.min(1, progress));
+      const percent = Math.round(ratio * 100);
+      reading.style.setProperty("--article-progress", String(ratio));
+      if (reading.getAttribute("aria-valuenow") !== String(percent)) {
+        reading.setAttribute("aria-valuenow", String(percent));
+        value.textContent = `${percent}%`;
+      }
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("load", schedule);
+    schedule();
+  }
+
+  if (prose && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        (entry.target as HTMLElement).dataset.headingMotion = "visible";
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -10% 0px" });
+    for (const heading of prose.querySelectorAll<HTMLElement>("h2, h3")) {
+      heading.dataset.headingMotion = "pending";
+      observer.observe(heading);
+    }
+  }
+</script>
+<style>
+  .article {
+    padding-bottom: clamp(70px, 7.8vw, 150px);
+  }
+  .article-cover {
+    position: relative;
+    aspect-ratio: 1440 / 565;
+    overflow: hidden;
+    border-radius: 50px;
+    margin-bottom: 60px;
+  }
+  .article-cover img,
+  .article-cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .article-cover :global(img.reference-cover) {
+    position: absolute;
+    width: 175.35%;
+    max-width: none;
+    height: auto;
+    left: -47.22%;
+    top: -43.54%;
+  }
+  .article-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    column-gap: 10%;
+    align-items: start;
+  }
+  .article-grid h1 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .meta {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    gap: 60px;
+    font-size: 18px;
+    text-transform: uppercase;
+    margin: 18px 0 42px;
+  }
+  .prose {
+    grid-column: 1;
+    grid-row: 3;
+    margin-bottom: 35px;
+    font-size: 16px;
+  }
+  .prose :global(h2) {
+    font-size: 24px;
+    margin: 40px 0 22px;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(p) {
+    margin: 0 0 22px;
+  }
+  .back {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: start;
+  }
+  aside {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    align-self: start;
+    justify-self: end;
+    background: var(--gold);
+    border-radius: 24px;
+    padding: 15px;
+  }
+  aside {
+    max-width: 100%;
+  }
+  aside h3 {
+    font-size: clamp(18px, 1.8vw, 34px);
+    font-weight: 700;
+  }
+  aside div {
+    display: flex;
+    gap: 15px;
+    margin-top: 8px;
+  }
+  aside img {
+    width: 32px;
+    height: 32px;
+    filter: brightness(0) invert(1);
+  }
+  aside button {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  aside [data-copy-status]:empty {
+    display: none;
+  }
+  aside [data-copy-status] {
+    font-size: 16px;
+  }
+  .related {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8%;
+    margin-top: 40px;
+  }
+  @media (max-width: 700px) {
+    .article-grid,
+    .related {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .article {
+      padding-top: 20px;
+    }
+    .article-cover {
+      border-radius: 13px;
+      margin-bottom: 30px;
+    }
+    .article-grid h1 {
+      grid-column: 1;
+      grid-row: 3;
+    }
+    .meta {
+      grid-column: 1;
+      grid-row: 2;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 16px;
+      margin: 12px 0;
+    }
+    aside {
+      grid-column: 1;
+      grid-row: 1;
+      position: static;
+      justify-self: start;
+      border-radius: 13px;
+      padding: 8px;
+    }
+    aside h3 {
+      font-size: 18px;
+    }
+    aside div {
+      gap: 7px;
+      margin-top: 4px;
+    }
+    aside img {
+      width: 18px;
+      height: 18px;
+    }
+    .prose {
+      grid-column: 1;
+      grid-row: 4;
+      font-size: 18px;
+    }
+    .back {
+      grid-column: 1;
+      grid-row: 5;
+    }
+  }
+</style>

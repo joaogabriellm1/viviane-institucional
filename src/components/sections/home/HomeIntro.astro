@@ -1,0 +1,56 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import { paragraphs, highlight } from "@/utils/site";
+import type { siteContent } from "@/utils/site";
+interface Props {
+  data: typeof siteContent.home.intro;
+}
+const { data } = Astro.props;
+---
+
+<Section>
+  <Container class="intro">
+    <h2>
+      {highlight(data.titulo, "integridade").map((part, i) =>
+        i === 1 ? <span class="gold">{part}</span> : part,
+      )}
+    </h2>
+    <div class="stack">
+      <h3>{data.subtitulo}</h3>
+      {paragraphs(data.descricao).map((p) => (
+        <p>{p}</p>
+      ))}
+      <a class="button button-primary" href="/sobre/">
+        {data.botao}
+      </a>
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 35.625% 1fr;
+    gap: 5.07%;
+  }
+  .intro h3 {
+    letter-spacing: -0.4px;
+  }
+  .intro h2 {
+    max-width: 500px;
+  }
+  @media (min-width: 701px) {
+    .intro h2 {
+      position: sticky;
+      top: calc(var(--header-height) + clamp(16px, 2vw, 40px));
+      align-self: start;
+    }
+  }
+  @media (max-width: 700px) {
+    .intro {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+  }
+</style>

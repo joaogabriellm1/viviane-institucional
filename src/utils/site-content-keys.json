@@ -1,0 +1,115 @@
+{
+  "home": {
+    "hero": [
+      "titulo",
+      "descricao",
+      "botao"
+    ],
+    "intro": [
+      "titulo",
+      "subtitulo",
+      "descricao",
+      "botao"
+    ],
+    "book": [
+      "titulo",
+      "descricao",
+      "botao"
+    ],
+    "services": [
+      "titulo",
+      "botao",
+      "servico1",
+      "descricao1",
+      "servico2",
+      "descricao2",
+      "servico3",
+      "descricao3",
+      "servico4",
+      "descricao4"
+    ],
+    "features": [
+      "titulo",
+      "item1",
+      "descricao1",
+      "item2",
+      "descricao2",
+      "item3",
+      "descricao3",
+      "item4",
+      "descricao4"
+    ],
+    "education": [
+      "titulo",
+      "descricao",
+      "botao"
+    ],
+    "cta": [
+      "titulo",
+      "descricao",
+      "botao"
+    ]
+  },
+  "about": {
+    "hero": [
+      "titulo",
+      "descricao"
+    ],
+    "trajectory": [
+      "titulo",
+      "descricao"
+    ],
+    "education": [
+      "titulo",
+      "descricao",
+      "numero1",
+      "titulo1",
+      "descricao1",
+      "botao1",
+      "numero4",
+      "titulo4",
+      "descricao4",
+      "botao4",
+      "numero2",
+      "titulo2",
+      "descricao2",
+      "botao2",
+      "numero3",
+      "titulo3",
+      "descricao3",
+      "botao3"
+    ],
+    "principles": [
+      "titulo",
+      "item1",
+      "descricao1",
+      "item2",
+      "descricao2",
+      "item3",
+      "descricao3"
+    ],
+    "cta": [
+      "titulo",
+      "descricao",
+      "botao"
+    ]
+  },
+  "pages": {
+    "services": [
+      "titulo",
+      "descricao"
+    ],
+    "blog": [
+      "titulo",
+      "descricao"
+    ],
+    "contact": [
+      "titulo",
+      "descricao"
+    ],
+    "careers": [
+      "titulo",
+      "descricao"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+---
+import Container from "@/components/layout/Container.astro";
+import WhatsAppIcon from "@/components/WhatsAppIcon.astro";
+import { content, navigation, whatsappUrl, mapUrl, socialLinks, socialUrl } from "@/utils/site";
+interface Props { policyUrl?: string | null; }
+const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
+---
+<footer class="footer dark">
+  <Container>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/brand/footer-logo.svg" alt="Viviane Parreira — OAB/MG 48.165" width="321" height="90" />
+        <p>Atuação em Direito do Trabalho e resolução de conflitos, com conhecimento técnico e atenção às particularidades de cada demanda.</p>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <nav aria-label="Navegação do rodapé">
+          {navigation.map(link => <a href={link.href}>{link.label}</a>)}
+        </nav>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <div class="contact-list">
+          {content.contact.phones.map(phone => <a href={whatsappUrl(phone)} aria-label={`WhatsApp ${phone}`}><WhatsAppIcon size={23} />{phone}</a>)}
+          <a class="email-link" href={'mailto:' + content.contact.email}>
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+            {content.contact.email}
+          </a>
+          <a href={mapUrl}>
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+            {content.contact.address}
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="social-footer">
+      <h3>Redes sociais</h3>
+      <div class="social-row">
+        {socialLinks.map((social,i) => <a href={socialUrl(i)} target="_blank" rel="noreferrer"><img src={'/brand/' + social.icon + '.svg'} alt={social.icon} />{content.contact.socials[i]}</a>)}
+      </div>
+    </div>
+    <div class="copyright">© 2026 Viviane Parreira — Advocacia. Todos os direitos reservados.<br />
+      <a href={policyUrl || "/politica-de-privacidade/"}>Política de Privacidade</a> • Desenvolvido por <a class="credit-link" href="https://criativiarte.com.br" target="_blank" rel="noopener noreferrer">Criativiarte</a>
+    </div>
+  </Container>
+</footer>
+<style>
+ .footer { padding: clamp(55px,4.85vw,93px) 0 clamp(55px,4.8vw,92px); }
+ .footer-grid { display: grid; grid-template-columns: 1.2fr .85fr 1fr; gap: 50px; }
+ .footer-brand { max-width: 345px; }
+ .footer-brand img { width: 321px; max-width: 100%; height: auto; margin-bottom: 30px; }
+ h3 { color: var(--gold); margin-bottom: 25px; }
+ nav,.contact-list { display: grid; gap: 12px; }
+ a:hover { text-decoration: underline; }
+ .contact-list a,.social-row a { display: flex; align-items: flex-start; gap: 7px; overflow-wrap: anywhere; }
+ .contact-list img,.social-row img { width: 23px; height: 23px; object-fit: contain; flex: none; }
+ .contact-list svg { flex: none; }
+ .contact-list .email-link { white-space: nowrap; overflow-wrap: normal; font-size: clamp(16px, 1.45vw, 22px); }
+ .social-footer { text-align: center; margin-top: 40px; }
+ .social-row { display: flex; justify-content: space-around; gap: 15px; font-size: .8em; }
+ .copyright { border-top: 1px solid #8d7653; text-align: center; margin-top: 38px; padding-top: 40px; }
+ .credit-link { text-decoration: underline; text-underline-offset: 3px; }
+ @media (min-width: 701px) and (max-width: 1100px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+ }
+ @media(max-width:700px) {
+  .footer { padding-block: 40px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-brand img { width: 248px; margin-bottom: 15px; }
+  h3 { margin-bottom: 15px; }
+  nav { gap: 20px; }
+  .social-footer { text-align: left; margin-top: 30px; }
+  .social-row { display: grid; justify-content: start; gap: 13px; font-size: 18px; }
+  .copyright { padding-top: 25px; font-size: 16px; }
+  .contact-list .email-link { font-size: clamp(14px, 4.1vw, 18px); }
+ }
+</style>

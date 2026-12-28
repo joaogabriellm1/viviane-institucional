@@ -1,0 +1,165 @@
+---
+import WhatsAppIcon from "@/components/WhatsAppIcon.astro";
+
+export interface Props {
+  phone: string;
+  message?: string;
+  tooltip?: string;
+  showOnLoad?: boolean;
+}
+
+const { phone, message, tooltip, showOnLoad = true } = Astro.props;
+
+const number = phone.replace(/[\s()+.-]/g, "");
+
+if (!/^[1-9]\d{7,14}$/.test(number)) {
+  throw new Error("WhatsAppButton: informe um telefone internacional com DDI e DDD.");
+}
+
+const label = tooltip?.trim();
+const initialMessage = message?.trim();
+const url = new URL(`https://wa.me/${number}`);
+
+if (initialMessage) {
+  url.searchParams.set("text", initialMessage);
+}
+---
+
+<whatsapp-button
+  class="whatsapp"
+  data-intro={(label && showOnLoad) || undefined}
+>
+  <a
+    class="whatsapp__button"
+    href={url.href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`${label || "Contato"} pelo WhatsApp (abre em uma nova aba)`}
+    data-astro-prefetch="false"
+  >
+    <WhatsAppIcon size={32} />
+  </a>
+  {label && <span class="whatsapp__tooltip" aria-hidden="true">{label}</span>}
+</whatsapp-button>
+
+<script>
+  class WhatsAppButton extends HTMLElement {
+    connectedCallback() {
+      if (!this.hasAttribute("data-intro")) return;
+
+      const endIntro = () => this.removeAttribute("data-intro");
+
+      for (const event of ["pointerenter", "focusin", "animationend"]) {
+        this.addEventListener(event, endIntro, { once: true });
+      }
+    }
+  }
+
+  if (!customElements.get("whatsapp-button")) {
+    customElements.define("whatsapp-button", WhatsAppButton);
+  }
+</script>
+
+<style>
+  .whatsapp {
+    --whatsapp-size: 3.5rem;
+    position: fixed;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+    z-index: 50;
+    font-family: var(--font-sans, system-ui, sans-serif);
+  }
+
+  .whatsapp__button {
+    display: grid;
+    place-items: center;
+    width: var(--whatsapp-size);
+    height: var(--whatsapp-size);
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #32de84, #19c66b 50%, #0ea563);
+    background-size: 100% 200%;
+    background-position: center top;
+    color: #fff;
+    box-shadow: var(--shadow-tooltip, 0 4px 24px rgb(0 0 0 / 4%));
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-position 500ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
+  }
+
+  .whatsapp__button:focus-visible {
+    outline: 2px solid var(--color-ink, oklch(14.1% 0.005 285.823));
+    outline-offset: 3px;
+  }
+
+  .whatsapp__tooltip {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 0.75rem);
+    width: max-content;
+    max-width: min(18rem, calc(100vw - var(--whatsapp-size) - 4rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    box-sizing: border-box;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-lg, 0.75rem);
+    background: var(--color-surface, #fff);
+    color: var(--color-body, oklch(44.2% 0.017 285.786));
+    box-shadow: var(--shadow-tooltip, 0 4px 24px rgb(0 0 0 / 4%));
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50%);
+    transition: opacity 200ms ease, visibility 200ms ease;
+  }
+
+  /* A primeira interação encerra esta apresentação sem reiniciá-la. */
+  .whatsapp[data-intro] .whatsapp__tooltip {
+    animation: whatsapp-tooltip-intro 3s ease both;
+  }
+
+  .whatsapp__button:focus-visible + .whatsapp__tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (hover: hover) {
+    .whatsapp__button:hover {
+      background-position: center bottom;
+    }
+
+    .whatsapp__button:hover + .whatsapp__tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  @keyframes whatsapp-tooltip-intro {
+    0%, 100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+    5.333%, 94.667% {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .whatsapp__button,
+    .whatsapp__tooltip {
+      transition: none;
+    }
+
+    .whatsapp[data-intro] .whatsapp__tooltip {
+      animation-timing-function: steps(1, end);
+    }
+
+    @keyframes whatsapp-tooltip-intro {
+      from { opacity: 1; visibility: visible; }
+      to { opacity: 0; visibility: hidden; }
+    }
+  }
+</style>

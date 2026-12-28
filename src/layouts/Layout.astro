@@ -1,0 +1,41 @@
+---
+import "@fontsource-variable/inter";
+import "@/styles/global.css";
+import "@/styles/motion.css";
+import Head, { type Props as HeadProps } from "@/components/seo/Head.astro";
+import WhatsAppButton from "@/components/WhatsAppButton.astro";
+import Header from "@/components/layout/Header.astro";
+import Footer from "@/components/layout/Footer.astro";
+import ConsentScripts from "@/components/ConsentScripts.astro";
+import CookieBanner from "@/components/CookieBanner.astro";
+import { getEntry } from "astro:content";
+import { getPublishablePrivacyPolicy, privacyPolicySlug } from "@/utils/privacy-policy";
+export type Props = HeadProps & { tone?: "dark" | "light"; hero?: boolean };
+const { tone = "light", hero = false, ...props } = Astro.props;
+const scripts = (await getEntry("scripts", "scripts"))?.data.items.filter(s => s.enabled) ?? [];
+const whatsapp = (await getEntry("whatsapp", "whatsapp"))?.data;
+const policy = await getPublishablePrivacyPolicy();
+const policyUrl = policy ? `/${privacyPolicySlug}/` : null;
+const scriptsAt = (position: "head" | "bodyStart" | "bodyEnd") => scripts.filter(s => s.position === position).map(s => s.code);
+---
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <Head {...props} />
+  <ConsentScripts requireConsent={true}>{scriptsAt("head").map(code => <Fragment set:html={code} />)}</ConsentScripts>
+  <slot name="head" />
+ </head>
+ <body>
+  <ConsentScripts requireConsent={true}>{scriptsAt("bodyStart").map(code => <Fragment set:html={code} />)}</ConsentScripts>
+  <Header {tone} {hero} />
+  <main class:list={{ "with-header-offset": !hero }}><slot /></main>
+  <Footer />
+  {(policyUrl || scripts.length > 0) && <CookieBanner policyUrl={policyUrl || "/politica-de-privacidade/"} />}
+  {whatsapp?.enabled && <WhatsAppButton {...whatsapp} />}
+  <ConsentScripts requireConsent={true}>{scriptsAt("bodyEnd").map(code => <Fragment set:html={code} />)}</ConsentScripts>
+ </body>
+</html>
+
+<script>
+  import "@/scripts/motion";
+</script>

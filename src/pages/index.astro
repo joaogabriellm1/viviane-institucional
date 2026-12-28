@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/Hero.astro";
+import ContactCTA from "@/components/ContactCTA.astro";
+import HomeIntro from "@/components/sections/home/HomeIntro.astro";
+import BookFeature from "@/components/sections/home/BookFeature.astro";
+import HomeServices from "@/components/sections/home/HomeServices.astro";
+import HomeFeatures from "@/components/sections/home/HomeFeatures.astro";
+import HomeEducation from "@/components/sections/home/HomeEducation.astro";
+import HomePublications from "@/components/sections/home/HomePublications.astro";
+import { content, siteContent } from "@/utils/site";
+import { getPublishedPosts } from "@/utils/posts";
+import { displayCards } from "@/utils/publications";
+const { home, services } = content;
+const posts = displayCards(await getPublishedPosts(), 3);
+---
+
+<Layout hero tone="dark" title="Início" description={home.hero[1]}>
+  <Hero kind="home" title={home.hero[0]} description={home.hero[1]} />
+  <HomeIntro data={siteContent.home.intro} />
+  <BookFeature data={siteContent.home.book} />
+  <HomeServices labels={siteContent.home.services} {services} />
+  <HomeFeatures data={siteContent.home.features} />
+  <HomeEducation data={siteContent.home.education} />
+  <HomePublications {posts} />
+  <ContactCTA />
+</Layout>

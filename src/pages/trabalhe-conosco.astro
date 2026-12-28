@@ -1,0 +1,12 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/Hero.astro";
+import ApplicationForm from "@/components/sections/careers/ApplicationForm.astro";
+import { content } from "@/utils/site";
+const [title, description] = content.pages.careers;
+---
+
+<Layout hero tone="dark" title="Trabalhe Conosco" {description}>
+  <Hero kind="careers" {title} {description} />
+  <ApplicationForm />
+</Layout>

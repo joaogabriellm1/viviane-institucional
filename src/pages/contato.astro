@@ -1,0 +1,14 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/Hero.astro";
+import ContactChannels from "@/components/sections/contact/ContactChannels.astro";
+import OfficeLocation from "@/components/sections/contact/OfficeLocation.astro";
+import { content } from "@/utils/site";
+const [title, description] = content.pages.contact;
+---
+
+<Layout hero {title} {description}>
+  <Hero kind="contact" {title} {description} />
+  <ContactChannels />
+  <OfficeLocation />
+</Layout>

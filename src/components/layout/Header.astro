@@ -1,0 +1,131 @@
+---
+import Container from "@/components/layout/Container.astro";
+import { navigation } from "@/utils/site";
+interface Props { tone?: "dark" | "light"; hero?: boolean; }
+const { tone = "light", hero = false } = Astro.props;
+const path = Astro.url.pathname;
+const currentSection = (href: string) => path === href ? "page" : href !== "/" && path.startsWith(href) ? "location" : undefined;
+---
+<header class:list={["site-header", tone, { "over-hero": hero }]}>
+  <Container class="header-inner">
+    <a href="/" class="wordmark" aria-label="Viviane Parreira — Início">
+      <img src={'/brand/wordmark-' + (tone === 'dark' ? 'white' : 'black') + '.svg'} alt="Viviane Parreira" width="353" height="38" />
+    </a>
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      {navigation.slice(0,5).map(link => <a href={link.href} aria-current={currentSection(link.href)}>{link.label}</a>)}
+    </nav>
+    <a class="button button-primary career-link" href="/trabalhe-conosco/">Trabalhe Conosco</a>
+    <details class="mobile-menu">
+      <summary aria-label="Abrir menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Navegação mobile">
+        {navigation.map(link => <a href={link.href} aria-current={currentSection(link.href)}>{link.label}</a>)}
+      </nav>
+    </details>
+  </Container>
+  <div class="reading-progress" aria-hidden="true"></div>
+</header>
+<style>
+   .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    color: var(--black);
+    background: rgb(248 248 248 / 68%);
+    border-bottom: 1px solid rgb(100 85 65 / 16%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+    transition: background-color 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+  }
+  .site-header.dark {
+    color: #fff;
+    background: rgb(5 6 6 / 48%);
+    border-color: rgb(255 255 255 / 14%);
+  }
+  .site-header[data-scrolled] {
+    background: rgb(248 248 248 / 92%);
+    border-color: rgb(180 146 93 / 35%);
+    box-shadow: 0 6px 28px rgb(0 0 0 / 12%);
+  }
+  .site-header.dark[data-scrolled] { background: rgb(5 6 6 / 88%); }
+  .header-inner { height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .wordmark { width: min(353px, 18.4vw); max-width: 25%; flex-shrink: 0; }
+  .wordmark img { width: 100%; height: auto; }
+  .desktop-nav { display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2.6vw, 50px); padding: 8px clamp(16px, 2.3vw, 44px); min-height: clamp(52px, 3.9vw, 76px); border: 1px solid rgb(128 128 128 / 25%); border-radius: 52px; background: rgb(155 145 133 / 13%); backdrop-filter: blur(10px); font-size: clamp(18px, 1.25vw, 24px); }
+  .desktop-nav a { position: relative; white-space: nowrap; }
+  .desktop-nav a::after {
+    content: ""; position: absolute; inset: auto 0 -5px; height: 2px; border-radius: 2px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 280ms cubic-bezier(.2,.7,.2,1);
+  }
+  .desktop-nav a[aria-current]::after { transform: scaleX(1); }
+  @media (hover: hover) and (pointer: fine) {
+    .desktop-nav a:hover::after { transform: scaleX(1); }
+  }
+  .desktop-nav a:focus-visible::after { transform: scaleX(1); }
+  .career-link { width: clamp(155px, 15.625vw, 300px); min-height: clamp(52px, 3.9vw, 75px); padding-inline: 8px; font-size: clamp(18px, 1.25vw, 24px); white-space: nowrap; }
+  .mobile-menu { display: none; }
+  @supports not (backdrop-filter: blur(1px)) {
+    .site-header { background: #f8f8f8; }
+    .site-header.dark { background: #050606; }
+  }
+  @media(min-width: 851px) and (max-width: 1100px) {
+    .header-inner { width: 86%; gap: 12px; }
+  }
+  @media(max-width: 850px) {
+    .site-header.over-hero:not([data-scrolled]) { background: transparent; border-color: transparent; }
+    .header-inner { height: 76px; }
+    .wordmark { width: 195px; max-width: 65%; }
+    .desktop-nav,.career-link { display: none; }
+    .mobile-menu { display: block; }
+    summary { list-style: none; width: 44px; height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 4px; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary span { width: 33px; height: 5px; border-radius: 5px; background: currentColor; }
+    .mobile-menu nav { position: absolute; top: 67px; left: 15px; right: 15px; padding: 12px; max-height: calc(100dvh - 85px); overflow-y: auto; border-radius: 18px; background: #151515; color: white; box-shadow: 0 8px 24px #0004; }
+    .mobile-menu nav a { display: block; padding: 12px; }
+    .mobile-menu[open] nav { animation: menu-in 220ms ease-out both; }
+    @keyframes menu-in {
+      from { opacity: 0; transform: translateY(-8px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu[open] nav { animation: none; }
+    .desktop-nav a::after, .site-header { transition: none; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const menu = header?.querySelector<HTMLDetailsElement>(".mobile-menu");
+
+  function updateHeader() {
+    header?.toggleAttribute("data-scrolled", window.scrollY > 24);
+  }
+
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("pageshow", updateHeader);
+
+  const summary = menu?.querySelector("summary");
+  menu?.addEventListener("toggle", () => {
+    summary?.setAttribute("aria-label", menu.open ? "Fechar menu" : "Abrir menu");
+  });
+  window.matchMedia("(min-width: 851px)").addEventListener("change", (event) => {
+    if (event.matches && menu) menu.open = false;
+  });
+  menu?.querySelector("nav")?.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) menu.open = false;
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu?.open) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
+</script>

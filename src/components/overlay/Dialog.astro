@@ -1,0 +1,38 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  class?: string;
+  closeFirst?: boolean;
+}
+const { id, label, class: className, closeFirst = false } = Astro.props;
+---
+
+<dialog {id} class={className} aria-label={label}>
+  {closeFirst && (
+    <button type="button" class="button button-primary" data-dialog-close>
+      Fechar
+    </button>
+  )}
+  <slot />
+  {!closeFirst && (
+    <button type="button" class="button button-primary" data-dialog-close>
+      Fechar
+    </button>
+  )}
+</dialog>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const trigger = target.closest<HTMLElement>("[data-dialog-open]");
+    if (trigger) {
+      const dialog = document.getElementById(trigger.dataset.dialogOpen || "");
+      if (dialog instanceof HTMLDialogElement && !dialog.open)
+        dialog.showModal();
+    }
+    const close = target.closest("[data-dialog-close]");
+    if (close) close.closest("dialog")?.close();
+  });
+</script>

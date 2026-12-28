@@ -1,0 +1,20 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PrivacyPolicyContent from "@/components/sections/privacy/PrivacyPolicyContent.astro";
+import {
+  getPublishablePrivacyPolicy,
+  privacyPolicySlug,
+} from "@/utils/privacy-policy";
+export async function getStaticPaths() {
+  const policy = await getPublishablePrivacyPolicy();
+  return [{ params: { privacyPage: privacyPolicySlug }, props: { policy } }];
+}
+
+const title = "Política de Privacidade";
+const description =
+  "Saiba como os dados pessoais são tratados, quais são seus direitos e como entrar em contato com o responsável por esse site.";
+---
+
+<Layout {title} {description}>
+  <PrivacyPolicyContent policy={Astro.props.policy} />
+</Layout>

@@ -1,0 +1,121 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import AvailabilityIcon from "@/components/AvailabilityIcon.astro";
+
+import type { siteContent } from "@/utils/site";
+interface Props {
+  data: typeof siteContent.home.features;
+}
+const { data } = Astro.props;
+const features = [
+  { title: data.item1, description: data.descricao1 },
+  { title: data.item2, description: data.descricao2 },
+  { title: data.item3, description: data.descricao3 },
+  { title: data.item4, description: data.descricao4 },
+];
+---
+
+<Section>
+  <Container>
+    <h2 class="center feature-title">{data.titulo}</h2>
+    <div class="features">
+      {features.map((feature, i) => (
+        <div class:list={["feature", { dark: i === 0 || i === 3 }]}>
+          <h3>{feature.title}</h3>
+          <p>{feature.description}</p>
+          {(i === 0 || i === 3) && (
+            <span class="feature-icon" aria-hidden="true">
+              {i === 0 ? <img src="/brand/aprimoramento.svg" alt="" /> : <AvailabilityIcon />}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .feature-title {
+    max-width: 760px;
+    margin: 0 auto 50px;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: 2fr 2.8fr;
+    gap: 22px;
+  }
+  .feature {
+    background: var(--gold);
+    color: var(--black);
+    padding: 35px;
+    border-radius: 20px;
+    min-height: 285px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    transition: background-color 250ms ease, color 250ms ease,
+      opacity 420ms ease, translate 520ms cubic-bezier(.2,.7,.2,1);
+  }
+  .feature.dark {
+    background: var(--black);
+    color: white;
+    position: relative;
+    padding-right: 85px;
+  }
+  .feature-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    color: var(--gold);
+  }
+  .feature-icon img {
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+  }
+  .feature.dark h3 {
+    color: var(--gold);
+  }
+  .feature h3 { transition: color 250ms ease; }
+  .feature img { transition: filter 250ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .feature:hover { background: var(--black); color: white; }
+    .feature:hover h3 { color: var(--gold); }
+    .feature.dark:hover { background: var(--gold); color: var(--black); }
+    .feature.dark:hover h3 { color: var(--black); }
+    .feature.dark:hover .feature-icon { color: var(--black); }
+    .feature.dark:hover img { filter: brightness(0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .feature-icon img { animation: feature-icon-spin 6s linear infinite; }
+  }
+  @keyframes feature-icon-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .feature:nth-child(3) {
+    grid-column: 1 / 2;
+  }
+  .feature:nth-child(4) {
+    grid-column: 2 / 3;
+  }
+  @media (max-width: 700px) {
+    .features {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .feature:nth-child(3),
+    .feature:nth-child(4) {
+      grid-column: auto;
+    }
+    .feature { min-height: 0; padding: 28px; gap: 12px; }
+    .feature.dark { padding-right: 28px; }
+    .feature.dark h3 { max-width: calc(100% - 55px); }
+    .feature-icon { top: 28px; right: 28px; transform: none; }
+  }
+</style>

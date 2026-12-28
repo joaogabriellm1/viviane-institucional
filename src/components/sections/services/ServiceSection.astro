@@ -1,0 +1,86 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import Photo from "@/components/Photo.astro";
+import WhatsAppIcon from "@/components/WhatsAppIcon.astro";
+import { paragraphs, whatsappUrl, type content } from "@/utils/site";
+
+interface Props {
+  service: (typeof content.services)[number];
+  index: number;
+}
+const { service, index } = Astro.props;
+const reverse = index % 2 === 1;
+const contact =
+  whatsappUrl() +
+  "?text=" +
+  encodeURIComponent(
+    "Olá, gostaria de informações sobre " + service.title + ".",
+  );
+---
+
+<Section id={`servico-${index + 1}`} tone={reverse ? "dark" : "light"}>
+  <Container class:list={["split service", { reverse }]}>
+    <div class="stack">
+      <span class="service-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+      <h2>{service.title}</h2>
+      {paragraphs(service.description).map((p) => (
+        <p>{p}</p>
+      ))}
+      <a
+        class="button button-primary"
+        href={contact}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Solicitar informações sobre ${service.title} pelo WhatsApp (abre em uma nova aba)`}
+      >
+        Solicitar informações <WhatsAppIcon size={26} />
+      </a>
+    </div>
+    <div class="service-photo">
+      <Photo name={service.image} alt="" class="service-image" />
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .service {
+    grid-template-columns: 1fr 1fr;
+    gap: 14%;
+  }
+  :global(.dark) .service h2 {
+    color: var(--gold);
+  }
+  .service > .stack {
+    max-width: 585px;
+  }
+  .service.reverse > .stack {
+    order: 2;
+  }
+  .service.reverse :global(.service-photo) {
+    order: 1;
+  }
+  .service-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 50px;
+    aspect-ratio: 1.11;
+  }
+  .service-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .service-number { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; letter-spacing: .14em; color: #80602d; }
+  :global(.dark) .service-number { color: var(--gold); }
+  .service-number::before { content: ""; width: 36px; height: 2px; background: currentColor; }
+  @media (max-width: 700px) {
+    .service {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .service.reverse > .stack,
+    .service.reverse :global(.service-photo) { order: 0; }
+    .service-photo { border-radius: 28px; }
+  }
+</style>

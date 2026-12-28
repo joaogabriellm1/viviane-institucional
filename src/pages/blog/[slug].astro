@@ -1,0 +1,24 @@
+---
+import "../../styles/blog-motion.css";
+import Layout from "@/layouts/Layout.astro";
+import BlogArticle from "@/components/sections/blog/BlogArticle.astro";
+import { getPublishedPosts, type Post } from "@/utils/posts";
+
+export async function getStaticPaths() {
+  return (await getPublishedPosts()).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+const { post } = Astro.props as { post: Post };
+---
+
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  article={{ publishedTime: post.data.pubDate }}
+>
+  <div class="article-page">
+    <BlogArticle {post} />
+  </div>
+</Layout>

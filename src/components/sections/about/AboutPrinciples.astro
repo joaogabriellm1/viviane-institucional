@@ -1,0 +1,81 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import type { siteContent } from "@/utils/site";
+interface Props {
+  data: typeof siteContent.about.principles;
+}
+const { data } = Astro.props;
+const principles = [
+  { icon: "missao", title: data.item1, description: data.descricao1 },
+  { icon: "visao", title: data.item2, description: data.descricao2 },
+  { icon: "valores", title: data.item3, description: data.descricao3 },
+];
+---
+
+<Section tone="dark">
+  <Container>
+    <h2 class="center gold">{data.titulo}</h2>
+    <div class="principles">
+      {principles.map((principle) => (
+        <article>
+          <img src={`/brand/${principle.icon}.svg`} alt="" />
+          <h3>{principle.title}</h3>
+          <p>{principle.description}</p>
+        </article>
+      ))}
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8%;
+    margin-top: 60px;
+  }
+  .principles article {
+    border-radius: 50px;
+    background: var(--paper);
+    color: var(--black);
+    padding: clamp(22px, 2.5vw, 40px);
+    min-width: 0;
+  }
+  .principles article:nth-child(2) {
+    background: var(--gold);
+  }
+  .principles img {
+    width: 48px;
+    height: 48px;
+    float: left;
+    margin-right: 22px;
+  }
+  .principles p {
+    clear: both;
+    padding-top: 30px;
+  }
+  @media (min-width: 701px) and (max-width: 1199px) {
+    .principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .principles article {
+      padding: clamp(22px, 3vw, 36px);
+      border-radius: 28px;
+    }
+    .principles article:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 700px) {
+    .principles {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .principles article {
+      padding: 25px;
+      border-radius: 28px;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  id: string;
+  heading: string;
+}
+const { id, heading } = Astro.props;
+---
+
+<section aria-labelledby={id}>
+  <h2 {id}>{heading}</h2>
+  <slot />
+</section>

@@ -1,0 +1,92 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import Photo from "@/components/Photo.astro";
+import SectionHeading from "@/components/layout/SectionHeading.astro";
+import type { content, siteContent } from "@/utils/site";
+interface Props {
+  labels: typeof siteContent.home.services;
+  services: typeof content.services;
+}
+const { labels, services } = Astro.props;
+const cards = [
+  [labels.servico1, labels.descricao1],
+  [labels.servico2, labels.descricao2],
+  [labels.servico3, labels.descricao3],
+  [labels.servico4, labels.descricao4],
+];
+---
+
+<Section tone="dark">
+  <Container>
+    <SectionHeading
+      title={labels.titulo}
+      action={labels.botao}
+      href="/servicos/"
+    />
+    <div class="services-grid">
+      {services.map((service, i) => (
+        <a class="service-card" href={`/servicos/#servico-${i + 1}`}>
+          <h3>{cards[i][0]}</h3>
+          <Photo name={service.image} alt="" />
+          <div>
+            <p>{cards[i][1]}</p>
+            <span aria-hidden="true">›</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .service-card {
+    background: var(--paper);
+    color: var(--black);
+    border-radius: 50px;
+    padding: clamp(25px, 3.3vw, 63px);
+    display: grid;
+    gap: 28px;
+  }
+  .service-card:nth-child(2),
+  .service-card:nth-child(3) {
+    background: var(--gold);
+  }
+  .service-card :global(img) {
+    width: 100%;
+    aspect-ratio: 1.45;
+    object-fit: cover;
+    border-radius: 22px;
+  }
+  .service-card > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .service-card span {
+    font-size: 45px;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .service-card span { transition: transform 300ms ease, color 300ms ease; }
+    .service-card:hover span { transform: translateX(6px); color: #80602e; }
+  }
+  @media (max-width: 700px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .service-card {
+      border-radius: 28px;
+      padding: 48px 14px;
+      gap: 14px;
+    }
+    .service-card > div { gap: 12px; }
+    .service-card span { font-size: 30px; }
+  }
+</style>

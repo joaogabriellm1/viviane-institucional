@@ -1,0 +1,34 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import Photo from "@/components/Photo.astro";
+import type { siteContent } from "@/utils/site";
+interface Props {
+  data: typeof siteContent.home.education;
+}
+const { data } = Astro.props;
+---
+
+<Section tone="dark">
+  <Container class="split">
+    <Photo
+      name="formacao"
+      alt="Viviane Parreira"
+      class="rounded-photo formation"
+    />
+    <div class="stack">
+      <h2>{data.titulo}</h2>
+      <p>{data.descricao}</p>
+      <a class="button button-primary" href="/sobre/#formacao">
+        {data.botao}
+      </a>
+    </div>
+  </Container>
+</Section>
+
+<style>
+  :global(.formation) {
+    aspect-ratio: 1.98;
+    height: auto;
+  }
+</style>

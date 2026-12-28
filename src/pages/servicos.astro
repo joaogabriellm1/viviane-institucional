@@ -1,0 +1,22 @@
+---
+import "../styles/services-motion.css";
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/Hero.astro";
+import ContactCTA from "@/components/ContactCTA.astro";
+import ServiceSection from "@/components/sections/services/ServiceSection.astro";
+import { content } from "@/utils/site";
+const [title, description] = content.pages.services;
+---
+
+<Layout hero {title} {description}>
+ <div class="services-page">
+  <Hero kind="services" {title} {description} />
+  {content.services.map((service, index) => (
+    <ServiceSection {service} {index} />
+  ))}
+  <ContactCTA
+    title="Cada situação exige uma abordagem jurídica adequada."
+    description="Entre em contato com Viviane Parreira para apresentar sua demanda e obter informações sobre o atendimento."
+  />
+ </div>
+</Layout>

@@ -1,0 +1,128 @@
+---
+import Container from "@/components/layout/Container.astro";
+import WhatsAppIcon from "@/components/WhatsAppIcon.astro";
+import { Image } from "astro:assets";
+import { IMAGE_QUALITY, responsiveWidths } from "@/utils/images";
+import { homeHero, whatsappUrl, paragraphs, highlight } from "@/utils/site";
+import home from "@/assets/images/viviane/hero-inicio.webp";
+import about from "@/assets/images/viviane/hero-sobre.webp";
+import services from "@/assets/images/viviane/hero-servicos.webp";
+import blog from "@/assets/images/viviane/hero-blog.webp";
+import contact from "@/assets/images/viviane/hero-contato.webp";
+import careers from "@/assets/images/viviane/hero-carreiras.webp";
+interface Props { kind: "home" | "about" | "services" | "blog" | "contact" | "careers"; title: string; description: string; }
+const { kind, title, description } = Astro.props;
+const images = { home, about, services, blog, contact, careers };
+const dark = ["home","blog","careers"].includes(kind);
+const imageSizes = {
+ home: "(max-width: 700px) 309vw, 144vw",
+ about: "(max-width: 700px) 548vw, 190vw",
+ services: "(max-width: 700px) 408vw, 141vw",
+ blog: "(max-width: 700px) 406vw, 142vw",
+ contact: "(max-width: 700px) 312vw, 112vw",
+ careers: "(max-width: 700px) 311vw, 146vw",
+};
+---
+<section class:list={["hero", kind, { "dark-hero": dark }]}>
+ <div class="hero-image" aria-hidden="true">
+   <Image src={images[kind]} alt="" loading="eager" fetchpriority="high" widths={responsiveWidths(images[kind])} quality={IMAGE_QUALITY} sizes={imageSizes[kind]} />
+ </div>
+ {dark && <div class="hero-light" aria-hidden="true"></div>}
+ {dark && <div class="hero-orbit" aria-hidden="true"></div>}
+ {kind === "about" && <div class="about-hero-arc" aria-hidden="true"></div>}
+ {kind === "services" && <div class="services-hero-arc" aria-hidden="true"></div>}
+ <Container class="hero-content">
+  {kind === "home" && <div class="signature"><img src="/brand/monogram.svg" width="70" height="86" alt="" /> <span>VIVIANE PARREIRA | ADVOCACIA</span></div>}
+  <h1>{kind === "careers" ? <>{highlight(title, "nossa equipe").map((part,i) => i === 1 ? <span class="gold">{part}</span> : part)}</> : title}</h1>
+  {paragraphs(description).map(p => <p class:list={[{ "desktop-description": kind === "home" }]}>{kind === "home" ? p.split(/(Direito do Trabalho|Business Law)/g).map(part => ["Direito do Trabalho","Business Law"].includes(part) ? <strong>{part}</strong> : part) : p}</p>)}
+  {kind === "home" && <p class="mobile-description">{homeHero.descricaoMobile.split(/(Direito do Trabalho|Business Law)/g).map(part => ["Direito do Trabalho", "Business Law"].includes(part) ? <strong>{part}</strong> : part)}</p>}
+  {kind === "home" && <a class="button button-primary" href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label={`${homeHero.botao} pelo WhatsApp (abre em uma nova aba)`}>{homeHero.botao} <WhatsAppIcon size={34} /></a>}
+ </Container>
+</section>
+<style>
+ .hero { position: relative; padding-top: var(--header-height); isolation: isolate; overflow: hidden; min-height: clamp(480px, 33.75vw, 648px); background: #e7d9cf; }
+ .hero.home,.hero.about,.hero.services { min-height: clamp(620px, 51.15vw, 982px); }
+ .hero.dark-hero { color: white; background: #050606; }
+ .hero-image { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+ .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+ .hero-light {
+  position: absolute; left: 82%; top: 20%; pointer-events: none;
+  width: clamp(520px, 90vw, 1400px); height: clamp(360px, 54vw, 840px);
+  background: radial-gradient(ellipse at center, rgb(212 180 131 / 16%) 0%, rgb(212 180 131 / 9%) 30%, transparent 70%);
+  transform: translate3d(var(--light-offset-x, 0px), var(--light-offset-y, 0px), 0) translate(-50%, -50%);
+ }
+ .dark-hero::after {
+  inset: 0 auto 0 -30%; width: 130%;
+  background: linear-gradient(112deg, transparent 35%, rgb(212 180 131 / 8%) 49%, transparent 62%);
+  mask-image: linear-gradient(90deg, transparent 25%, #000 90%);
+ }
+ .hero-orbit {
+  position: absolute; z-index: 0; pointer-events: none;
+  width: min(37vw, 640px); aspect-ratio: 1; right: -19%; top: 15%;
+  border: 1px solid rgb(212 180 131 / 20%); border-radius: 50%;
+ }
+ .hero-orbit::before,.hero-orbit::after { content: ""; position: absolute; border-radius: 50%; }
+ .hero-orbit::before { inset: 12%; border: 1px solid rgb(212 180 131 / 16%); }
+ .hero-orbit::after {
+  inset: -1px;
+  background: conic-gradient(transparent 0 72%, rgb(240 215 168 / 75%) 80%, transparent 88%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+ }
+ .hero-image :global(img) { position: absolute; max-width: none; object-fit: cover; }
+ .home .hero-image :global(img) { width: 143.91%; height: 157.74%; left: -43.54%; top: -45.52%; }
+ .about .hero-image :global(img) { width: 189.79%; height: 163.75%; left: -70.89%; top: -31.87%; }
+ .services .hero-image :global(img) { width: 140.78%; height: 126.99%; left: -26.09%; top: -20.88%; }
+ .blog .hero-image :global(img) { width: 141.15%; height: 175%; left: -33.49%; top: -64.35%; }
+ .contact .hero-image :global(img) { width: 111.56%; height: 129.63%; left: -8.65%; top: -23.46%; }
+ .careers .hero-image :global(img) { width: 145.99%; height: 162.04%; left: -36.35%; top: -46.14%; }
+ .hero-content { position: relative; z-index: 1; min-height: clamp(330px, 25.94vw, 498px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+ .home .hero-content,.about .hero-content,.services .hero-content { min-height: clamp(500px, 43.34vw, 832px); padding-bottom: 20px; }
+ .hero-content > * { width: min(560px, 44%); }
+ .hero:not(.home):not(.about):not(.services) .hero-content { transform: translateY(-55px); }
+ .hero-content h1 { margin-bottom: 15px; white-space: pre-line; }
+ .hero-content p { margin: 0; white-space: pre-line; }
+ .hero-content p + p { margin-top: 24px; }
+ .dark-hero h1 { color: var(--gold); }
+ @supports (background-clip: text) {
+  .dark-hero h1 {
+   background: linear-gradient(105deg, #d4b483 8%, #f3ddba 40%, #cba46e 72%, #e5c99c 95%);
+   background-size: 220% 100%; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+ }
+ .hero-content .button { width: auto; margin-top: 34px; }
+ .signature { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; font-size: 18px; font-weight: 500; width: auto; }
+ .signature img { width: 70px; height: 86px; object-fit: contain; }
+ .hero-content .mobile-description { display: none; }
+ .careers h1 { color: white; }
+ @media(max-width:1100px) {
+  .signature { font-size: 14px; gap: 16px; }
+  .signature img { width: 45px; height: 55px; }
+ }
+ @media(max-width:700px) {
+  .hero-orbit { display: none; }
+  .hero,.hero.home,.hero.about,.hero.services { min-height: 578px; }
+  .hero.home,.hero.about,.hero.services { min-height: 982px; }
+  .hero-content,.home .hero-content,.about .hero-content,.services .hero-content { min-height: 0; padding: 29px 0 0; display: block; }
+  .hero:not(.home):not(.about):not(.services) .hero-content { transform: none; }
+  .hero-content > * { width: 100%; }
+  .hero-content h1 { margin-bottom: 20px; }
+  .signature { display: flex; margin-bottom: 30px; gap: 16px; font-size: 14px; }
+  .signature img { width: 42px; height: 54px; }
+  .hero-content .button { margin-top: 26px; }
+  .home .hero-image :global(img) { width: 308.7%; height: 68.74%; left: -189.23%; top: 31.26%; }
+  .home .hero-image :global(img) { mask-image: linear-gradient(to bottom, transparent, black 12%); }
+  .about .hero-image :global(img) { width: 547.18%; height: 95.93%; left: -377.44%; top: 32.89%; }
+  .services .hero-image :global(img) { width: 407.44%; height: 74.64%; left: -234.62%; top: 26.68%; }
+  .blog .hero-image :global(img) { width: 405.64%; height: 114.53%; left: -235.64%; top: -12.98%; }
+  .contact .hero-image :global(img) { width: 311.8%; height: 82.53%; left: -152.05%; top: 24.05%; }
+  .careers .hero-image :global(img) { width: 310.51%; height: 78.55%; left: -175.13%; top: 21.45%; }
+  .hero.about { background: #e8e7e7; }
+  .hero.services { background: #c7b6a6; }
+  .hero.contact { background: #ead7d1; }
+  .about .hero-image :global(img) { mask-image: linear-gradient(to bottom, transparent 0%, transparent 19%, black 35%); }
+  .careers .hero-image :global(img) { mask-image: linear-gradient(to bottom, transparent 0%, black 35%); }
+  .blog .hero-image :global(img) { mask-image: linear-gradient(to bottom, transparent 0%, black 26%); }
+  .home .hero-content .desktop-description { display: none; }
+  .home .hero-content .mobile-description { display: block; }
+ }
+</style>

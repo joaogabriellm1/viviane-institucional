@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "viviane-institucional",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-12-11",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash"
+  },
+  "vars": {
+    "SITE_URL": "https://viviane.criativiarte.com.br"
+  },
+  "ratelimits": [
+    {
+      "name": "CANDIDATURA_RATE_LIMIT",
+      "namespace_id": "1735842917",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ]
+}

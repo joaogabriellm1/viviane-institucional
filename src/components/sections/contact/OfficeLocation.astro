@@ -1,0 +1,75 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import { content, mapUrl } from "@/utils/site";
+
+const mapEmbed = new URL("https://www.google.com/maps");
+mapEmbed.searchParams.set("q", content.contact.address);
+mapEmbed.searchParams.set("output", "embed");
+mapEmbed.searchParams.set("hl", "pt-BR");
+---
+
+<Section>
+  <Container>
+    <div class="location">
+      <h2>Localização do escritório</h2>
+      <a href={mapUrl} target="_blank" rel="noreferrer">
+        {content.contact.address}
+      </a>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src={mapEmbed.href}
+        title="Mapa interativo da localização do escritório no Google Maps"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .location {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 50px;
+  }
+  .location a {
+    max-width: 470px;
+  }
+  .location a:hover {
+    text-decoration: underline;
+  }
+  .location a::before {
+    content: "⌖ ";
+    color: #9e793e;
+  }
+  .map-frame {
+    width: 100%;
+    height: clamp(360px, 32vw, 600px);
+    overflow: hidden;
+    border-radius: 50px;
+    background: var(--cream);
+  }
+  .map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  @media (max-width: 700px) {
+    .location {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+    .map-frame {
+      height: 360px;
+      border-radius: 14px;
+    }
+  }
+</style>

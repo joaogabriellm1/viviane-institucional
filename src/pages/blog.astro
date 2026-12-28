@@ -1,0 +1,39 @@
+---
+import "@/styles/blog-motion.css";
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/Hero.astro";
+import Container from "@/components/layout/Container.astro";
+import PublicationShelf from "@/components/sections/blog/PublicationShelf.astro";
+import AllPublications from "@/components/sections/blog/AllPublications.astro";
+import { content } from "@/utils/site";
+import { getPublishedPosts } from "@/utils/posts";
+import { displayCards } from "@/utils/publications";
+
+const [title, description] = content.pages.blog;
+const posts = await getPublishedPosts();
+const featured = displayCards(posts, 2);
+const recent = displayCards(posts, 3);
+const all = posts;
+---
+
+<Layout hero tone="dark" {title} {description}>
+ <div class="blog-page">
+  <Hero kind="blog" {title} {description} />
+  {posts.length > 0 ? (
+    <>
+      <PublicationShelf
+        title="Artigos ou notícias em destaque"
+        posts={featured}
+        featured
+      />
+      <PublicationShelf title="Artigos ou notícias recentes" posts={recent} />
+      <AllPublications posts={all} />
+    </>
+  ) : (
+    <Container as="section" class="section center">
+      <h2>Publicações</h2>
+      <p>Em breve, novos conteúdos.</p>
+    </Container>
+  )}
+ </div>
+</Layout>

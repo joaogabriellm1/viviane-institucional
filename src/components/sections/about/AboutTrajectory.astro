@@ -1,0 +1,62 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import Photo from "@/components/Photo.astro";
+import { paragraphs } from "@/utils/site";
+import type { siteContent } from "@/utils/site";
+interface Props {
+  data: typeof siteContent.about.trajectory;
+}
+const { data } = Astro.props;
+---
+
+<Section tone="cream">
+  <Container class="split trajectory-layout">
+    <div class="trajectory-photo">
+      <Photo name="retrato" alt="Viviane Parreira em seu escritório" sizes="(max-width: 700px) 132vw, 42vw" />
+    </div>
+    <div class="stack">
+      <h2>{data.titulo}</h2>
+      {paragraphs(data.descricao).map((p) => (
+        <p>{p}</p>
+      ))}
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .trajectory-layout {
+    grid-template-columns: 588fr 710fr;
+    gap: 10%;
+  }
+  .trajectory-photo {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 588 / 528;
+    border-radius: 50px;
+  }
+  .trajectory-photo :global(img) {
+    position: absolute;
+    width: 115.65%;
+    max-width: none;
+    height: auto;
+    left: -8.16%;
+    top: -6.63%;
+  }
+  @media (max-width: 700px) {
+    .trajectory-layout {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .trajectory-photo {
+      aspect-ratio: 360 / 323;
+      border-radius: 30px;
+    }
+    .trajectory-photo :global(img) {
+      width: 132.22%;
+      left: -16.11%;
+      top: -8.67%;
+    }
+  }
+</style>

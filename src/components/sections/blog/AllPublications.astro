@@ -1,0 +1,107 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+import PublicationCard from "@/components/PublicationCard.astro";
+import type { Post } from "@/utils/posts";
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<Section>
+  <Container>
+    <h2 class="center">Todas as publicações</h2>
+    <div class="filters" aria-label="Filtrar publicações">
+      {["Todas", "Artigos", "Notícias"].map((label, i) => (
+        <button
+          type="button"
+          data-filter={["Todas", "Artigo", "Notícia"][i]}
+          aria-pressed={i === 0}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+    <div class="card-grid" id="all-posts">
+      {posts.map((post) => (
+        <div data-category={post.data.category}>
+          <PublicationCard {post} compact showCategory={false} />
+        </div>
+      ))}
+    </div>
+    <p id="filter-status" class="center" role="status" hidden>
+      Nenhuma publicação nesta categoria.
+    </p>
+    <div class="center more">
+      <a class="button button-primary" href="/servicos/">
+        Conheça todas as áreas de atuação
+      </a>
+    </div>
+  </Container>
+</Section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      buttons.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === button)),
+      );
+      let visible = 0;
+      document
+        .querySelectorAll<HTMLElement>("[data-category]")
+        .forEach((card) => {
+          card.hidden =
+            button.dataset.filter !== "Todas" &&
+            card.dataset.category !== button.dataset.filter;
+          if (!card.hidden) visible++;
+        });
+      const status = document.querySelector<HTMLElement>("#filter-status");
+      if (status) status.hidden = visible > 0;
+    }),
+  );
+</script>
+
+<style>
+  h2 {
+    margin-bottom: 60px;
+  }
+  .card-grid {
+    display: grid;
+    gap: clamp(25px, 5.6vw, 108px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 45px;
+  }
+  .filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: -20px 0 45px;
+    flex-wrap: wrap;
+  }
+  .filters button {
+    border: 1px solid rgb(153 112 55 / 28%);
+    border-radius: 40px;
+    background: var(--cream);
+    padding: 8px 28px;
+  }
+  .filters button[aria-pressed="true"] {
+    background: var(--black);
+    color: var(--gold);
+    border-color: var(--black);
+  }
+  .more {
+    margin-top: 60px;
+  }
+  @media (max-width: 700px) {
+    .card-grid {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+    h2 {
+      margin-bottom: 35px;
+    }
+  }
+</style>

@@ -1,0 +1,196 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Section from "@/components/layout/Section.astro";
+---
+
+<Section>
+  <Container>
+    <div class="center form-heading">
+      <h2>Envie seu currículo.</h2>
+      <p>Preencha seus dados e encaminhe seu currículo para análise.</p>
+    </div>
+    <form
+      id="application"
+      method="post"
+      action="/api/candidatura/"
+      enctype="multipart/form-data"
+    >
+      <label class="full">
+        Nome Completo*
+        <input
+          name="name"
+          required
+          maxlength="120"
+          autocomplete="name"
+          placeholder="Seu nome completo"
+        />
+      </label>
+      <label>
+        E-mail*
+        <input
+          name="email"
+          type="email"
+          required
+          maxlength="254"
+          autocomplete="email"
+          placeholder="seuemail@exemplo.com"
+        />
+      </label>
+      <label>
+        WhatsApp*
+        <input
+          name="phone"
+          type="tel"
+          required
+          maxlength="20"
+          autocomplete="tel"
+          placeholder="(00) 00000-0000"
+        />
+      </label>
+      <label>
+        Linkedin (opcional)
+        <input
+          name="linkedin"
+          type="url"
+          maxlength="300"
+          placeholder="URL do seu perfil"
+        />
+      </label>
+      <label>
+        Currículo em PDF*
+        <span class="file-control">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span data-file-name>Upload de arquivos</span>
+          <input name="resume" type="file" accept="application/pdf,.pdf" required />
+        </span>
+      </label>
+      <label class="honeypot" aria-hidden="true">
+        Website
+        <input name="website" tabindex="-1" autocomplete="off" />
+      </label>
+      <div class="full submit">
+        <button class="button button-primary" type="submit">
+          Enviar candidatura
+        </button>
+        <p role="status" aria-live="polite" id="application-status"></p>
+      </div>
+    </form>
+  </Container>
+</Section>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#application");
+  const resume = form?.querySelector<HTMLInputElement>('input[name="resume"]');
+  const fileName = form?.querySelector<HTMLElement>("[data-file-name]");
+  resume?.addEventListener("change", () => {
+    if (fileName) fileName.textContent = resume.files?.[0]?.name || "Upload de arquivos";
+  });
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const status = document.querySelector<HTMLElement>("#application-status");
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+    if (!status || !button) return;
+    button.disabled = true;
+    status.textContent = "Enviando candidatura…";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+      });
+      const result = (await response.json()) as { message: string };
+      status.textContent = result.message;
+      if (response.ok) {
+        form.reset();
+        if (fileName) fileName.textContent = "Upload de arquivos";
+      }
+    } catch {
+      status.textContent = "Não foi possível enviar. Tente novamente.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+<style>
+  .form-heading {
+    margin-bottom: 60px;
+  }
+  .form-heading p {
+    margin-top: 15px;
+  }
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 11%;
+  }
+  label {
+    display: grid;
+    gap: 20px;
+  }
+  input {
+    min-width: 0;
+    background: #d9d9d9;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    min-height: 90px;
+    padding: 18px;
+    font-size: 18px;
+    color: var(--black);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    input, .file-control { transition: background-color 220ms ease, box-shadow 220ms ease; }
+    input:focus, .file-control:focus-within {
+      background: #f1e8da;
+      box-shadow: 0 0 0 4px rgb(212 180 131 / 28%);
+    }
+  }
+  input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .file-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    min-height: 90px;
+    padding: 18px;
+    border-radius: 15px;
+    background: #d9d9d9;
+    color: #555;
+    overflow-wrap: anywhere;
+  }
+  .file-control svg { flex: none; color: var(--black); }
+  .file-control:focus-within { outline: 3px solid #997031; outline-offset: 4px; }
+  .full {
+    grid-column: 1 / -1;
+  }
+  .submit {
+    text-align: center;
+    margin-top: 25px;
+  }
+  .honeypot {
+    display: none;
+  }
+  button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  @media (max-width: 700px) {
+    form {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    input, .file-control {
+      min-height: 58px;
+    }
+    label {
+      gap: 14px;
+    }
+  }
+</style>

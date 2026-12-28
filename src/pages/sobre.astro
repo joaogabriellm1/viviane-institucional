@@ -1,0 +1,21 @@
+---
+import "../styles/about-motion.css";
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/Hero.astro";
+import ContactCTA from "@/components/ContactCTA.astro";
+import AboutTrajectory from "@/components/sections/about/AboutTrajectory.astro";
+import AboutEducation from "@/components/sections/about/AboutEducation.astro";
+import AboutPrinciples from "@/components/sections/about/AboutPrinciples.astro";
+import { content, siteContent } from "@/utils/site";
+const a = content.about;
+---
+
+<Layout hero title="Sobre" description={a.hero[1]}>
+ <div class="about-page">
+  <Hero kind="about" title={a.hero[0]} description={a.hero[1]} />
+  <AboutTrajectory data={siteContent.about.trajectory} />
+  <AboutEducation data={siteContent.about.education} />
+  <AboutPrinciples data={siteContent.about.principles} />
+  <ContactCTA variant="light" title={a.cta[0]} description={a.cta[1]} />
+ </div>
+</Layout>
